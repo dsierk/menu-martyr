@@ -14,7 +14,11 @@ interface Props {
 export default async function RecipesPage({ searchParams }: Props) {
   const params = await searchParams;
   const allRecipes = await client.fetch<RecipeCardType[]>(allRecipeCardsQuery);
-  const painFilter = params.pain ? Number(params.pain) : null;
+  const parsed = params.pain ? Number(params.pain) : null;
+  const painFilter =
+    parsed !== null && Number.isInteger(parsed) && parsed >= 1 && parsed <= 5
+      ? parsed
+      : null;
   const recipes = painFilter
     ? allRecipes.filter((r) => r.painRating === painFilter)
     : allRecipes;
