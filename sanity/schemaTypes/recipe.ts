@@ -78,6 +78,7 @@ export const recipe = defineType({
       of: [
         defineArrayMember({
           type: "object",
+          preview: { select: { title: "groupName" } },
           fields: [
             defineField({ name: "groupName", title: "Group Name", type: "string" }),
             defineField({
@@ -97,6 +98,16 @@ export const recipe = defineType({
       of: [
         defineArrayMember({
           type: "object",
+          preview: {
+            select: { title: "instruction", subtitle: "calloutType" },
+            prepare(selection) {
+              const { title, subtitle } = selection as {
+                title: string;
+                subtitle: string;
+              };
+              return { title: title?.slice(0, 60), subtitle };
+            },
+          },
           fields: [
             defineField({
               name: "instruction",
@@ -122,7 +133,8 @@ export const recipe = defineType({
             defineField({
               name: "calloutNote",
               title: "Callout Note (optional extra context)",
-              type: "string",
+              type: "text",
+              rows: 2,
             }),
           ],
         }),
