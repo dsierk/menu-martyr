@@ -1,5 +1,20 @@
 @import "tailwindcss";
-@config "../tailwind.config.ts";
+
+@theme {
+  --color-brand-black: #0a0a0a;
+  --color-brand-surface: #141414;
+  --color-brand-card: #1c1c1c;
+  --color-brand-border: #2a2a2a;
+  --color-brand-muted: #666666;
+  --color-brand-body: #b0b0b0;
+  --color-brand-white: #f0f0f0;
+  --color-brand-red: #c0392b;
+  --color-brand-red-dark: #922b21;
+  --color-brand-amber: #e67e22;
+
+  --font-display: "Georgia", serif;
+  --font-body: "Inter", sans-serif;
+}
 
 :root {
   --font-display: "Georgia", serif;
@@ -7,6 +22,6 @@
 }
 
 body {
-  background-color: #0a0a0a;
-  color: #b0b0b0;
+  background-color: var(--color-brand-black);
+  color: var(--color-brand-body);
 }
