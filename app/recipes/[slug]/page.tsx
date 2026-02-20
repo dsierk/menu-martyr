@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export default async function RecipePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const recipe = await client.fetch<Recipe>(recipeBySlugQuery, { slug });
+  const recipe = await client.fetch<Recipe | null>(recipeBySlugQuery, { slug });
   if (!recipe) notFound();
 
   return (
@@ -86,8 +86,8 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
               If you don&apos;t know what these are, this recipe will find you out:
             </p>
             <ul className="space-y-2">
-              {recipe.skillPrerequisites.map((skill, i) => (
-                <li key={i} className="flex items-center gap-3 text-brand-body font-mono text-sm">
+              {recipe.skillPrerequisites.map((skill) => (
+                <li key={skill} className="flex items-center gap-3 text-brand-body font-mono text-sm">
                   <span className="text-brand-red">▸</span>
                   {skill}
                 </li>
@@ -107,8 +107,8 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
                     {group.groupName}
                   </h3>
                   <ul className="space-y-1.5">
-                    {group.items.map((item, i) => (
-                      <li key={i} className="text-brand-body text-sm">{item}</li>
+                    {group.items.map((item) => (
+                      <li key={item} className="text-brand-body text-sm">{item}</li>
                     ))}
                   </ul>
                 </div>
