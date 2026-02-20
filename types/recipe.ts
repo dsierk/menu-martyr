@@ -1,3 +1,5 @@
+import type { SanityImageSource } from "@sanity/image-url";
+
 export type CalloutType =
   | "none"
   | "dont-blow-it"
@@ -22,7 +24,7 @@ export interface Recipe {
   title: string;
   slug: { current: string };
   source: string;
-  heroImage?: any;
+  heroImage?: SanityImageSource;
   description: string;
   painRating: 1 | 2 | 3 | 4 | 5;
   timeCommitment: string;
