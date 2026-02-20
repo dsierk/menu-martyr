@@ -10,10 +10,12 @@
   },
   "dependencies": {
     "@sanity/image-url": "^2.0.3",
+    "@sanity/vision": "^5.11.0",
     "next": "16.1.6",
     "next-sanity": "^12.1.0",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "sanity": "^5.11.0"
   },
   "devDependencies": {
     "@sanity/types": "^5.11.0",
