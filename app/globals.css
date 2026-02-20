@@ -16,11 +16,6 @@
   --font-body: "Inter", sans-serif;
 }
 
-:root {
-  --font-display: "Georgia", serif;
-  --font-body: "Inter", sans-serif;
-}
-
 body {
   background-color: var(--color-brand-black);
   color: var(--color-brand-body);
